@@ -5,6 +5,7 @@ import { supabaseAdmin } from "../../lib/supabaseAdmin";
 
 export async function POST(request) {
   try {
+    console.log("PAYSTACK WEBHOOK RECEIVED");
     const rawBody = await request.text();
     const signature = request.headers.get("x-paystack-signature");
     const secret = process.env.PAYSTACK_SECRET_KEY;
