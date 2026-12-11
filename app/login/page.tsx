@@ -7,6 +7,7 @@ import { supabase } from "../api/lib/supabase";
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -73,14 +74,29 @@ export default function LoginPage() {
           style={inputStyle}
         />
 
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          style={inputStyle}
-        />
+        <div style={{ position: "relative", marginBottom: "14px" }}>
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            style={{ ...inputStyle, marginBottom: 0, paddingRight: "55px" }}
+          />
+
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            style={eyeButtonStyle}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+          >
+            {showPassword ? "Hide" : "Show"}
+          </button>
+        </div>
+
+        <p style={{ textAlign: "right", marginTop: "0", marginBottom: "18px" }}>
+          <a href="/forgot-password">Forgot password?</a>
+        </p>
 
         <button type="submit" disabled={loading} style={buttonStyle}>
           {loading ? "Checking your account..." : "Log in"}
@@ -99,10 +115,23 @@ export default function LoginPage() {
 const inputStyle = {
   display: "block",
   width: "100%",
+  boxSizing: "border-box" as const,
   padding: "12px",
   marginBottom: "14px",
   border: "1px solid #ccc",
   borderRadius: "6px",
+};
+
+const eyeButtonStyle = {
+  position: "absolute" as const,
+  right: "10px",
+  top: "50%",
+  transform: "translateY(-50%)",
+  border: "none",
+  background: "transparent",
+  color: "#315b36",
+  cursor: "pointer",
+  fontWeight: "bold",
 };
 
 const buttonStyle = {
