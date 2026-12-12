@@ -7,29 +7,28 @@ export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+async function handleReset(e: React.FormEvent) {
+  e.preventDefault();
+  setLoading(true);
+  setMessage("");
 
-  async function handleReset(e: React.FormEvent) {
-    e.preventDefault();
-    setLoading(true);
-    setMessage("");
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/auth/confirm?next=/reset-password`,
+  });
 
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
-    });
-
-    if (error) {
-      setMessage(error.message);
-    } else {
-      setMessage(
-        "If an account exists with this email, a password reset link will be sent. Please check your inbox."
-      );
-    }
-
-    setLoading(false);
+  if (error) {
+    setMessage(error.message);
+  } else {
+    setMessage(
+      "If an account exists with this email, a password reset link will be sent. Please check your inbox."
+    );
   }
 
+    setLoading(false);
+}
+
   return (
-    <main style={{ maxWidth: "420px", margin: "60px auto", padding: "20px" }}>
+    <main>
       <h1>Forgot your password?</h1>
 
       <p>Enter the email address you used to create your account.</p>
