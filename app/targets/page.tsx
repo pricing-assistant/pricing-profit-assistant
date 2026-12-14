@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { createClient } from "../supabase/client";
 import { calculateTarget } from "../../lib/targets";
 
 const money = (n: number) =>
@@ -47,6 +48,7 @@ const whatsapp =
   "https://wa.me/2348176967879?text=Hi%20Chioma%2C%20I%20just%20used%20the%20Pricing%20Profit%20Assistant%20and%20I%27d%20like%20to%20book%20a%20strategy%20session%20to%20help%20me%20hit%20my%20target.";
 
 export default function Targets() {
+  const supabase = createClient();
   const [target, setTarget] = useState("5000000");
   const [months, setMonths] = useState("3");
   const [price, setPrice] = useState("");
@@ -57,6 +59,43 @@ export default function Targets() {
   const [businessModel, setBusinessModel] = useState<"one" | "different">("one");
   const [products, setProducts] = useState<ProductService[]>([]);
   const [sharedCosts, setSharedCosts] = useState(0);
+  const [accessChecked, setAccessChecked] = useState(false);
+
+  useEffect(() => {
+  async function checkAccess() {
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+
+      if (!session) {
+        window.location.href = "/login";
+        return;
+      }
+
+      const response = await fetch("/api/access", {
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error("Unable to verify access.");
+      }
+
+      const access = await response.json();
+
+      if (!access.active) {
+        window.location.href = "/payment";
+        return;
+      }
+
+      setAccessChecked(true);
+    } catch {
+      window.location.href = "/login";
+    }
+  }
+
+  checkAccess();
+}, []);
 
   useEffect(() => {
     try {
@@ -185,6 +224,10 @@ const monthlyProfit = profitPerUnit * item.monthlyQuantity;
     localStorage.removeItem("pricingProfitCalculatorContext");
     window.location.href = "/";
   };
+
+    if (!accessChecked) {
+    return <div>Checking your access...</div>;
+  }
 
   return (
     <main className="page">
