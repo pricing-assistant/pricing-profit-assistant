@@ -33,7 +33,16 @@ export default function PaymentPage() {
         throw new Error(result.error || "Unable to start payment.");
       }
 
-      window.location.href = result.authorization_url;
+      const checkoutUrl = new URL(result.authorization_url);
+
+      if (
+        checkoutUrl.protocol !== "https:" ||
+        checkoutUrl.hostname !== "checkout.paystack.com"
+      ) {
+        throw new Error("Invalid payment link. Please try again.");
+      }
+
+      window.location.href = checkoutUrl.toString();
     } catch (error) {
       setMessage(
         error instanceof Error
