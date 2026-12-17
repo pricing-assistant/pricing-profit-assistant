@@ -1,8 +1,18 @@
 
 import { supabaseAdmin } from "../../lib/supabaseAdmin";
+import { createClient } from "../../../supabase/server";
 
 export async function GET(request) {
   try {
+    const supabase = await createClient();
+const { data: { user }, error: authError } =
+  await supabase.auth.getUser();
+
+if (authError || !user) {
+  return Response.redirect(
+    new URL("/payment?error=authentication_required", request.url)
+  );
+}
     const { searchParams } = new URL(request.url);
     const reference = searchParams.get("reference");
 
@@ -44,6 +54,11 @@ export async function GET(request) {
         new URL("/payment?error=customer_not_identified", request.url)
       );
     }
+    if (user.id !== userId) {
+  return Response.redirect(
+    new URL("/payment?error=customer_mismatch", request.url)
+  );
+}
 
     const { data: customer, error: customerError } =
       await supabaseAdmin
