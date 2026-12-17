@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -7,25 +8,33 @@ export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
-async function handleReset(e: React.FormEvent) {
-  e.preventDefault();
-  setLoading(true);
-  setMessage("");
 
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${window.location.origin}/auth/confirm?next=/reset-password`,
-  });
+  async function handleReset(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    setMessage("");
 
-  if (error) {
-    setMessage(error.message);
-  } else {
-    setMessage(
-      "If an account exists with this email, a password reset link will be sent. Please check your inbox."
-    );
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(
+        email.trim(),
+        {
+          redirectTo: `${window.location.origin}/auth/confirm?next=/reset-password`,
+        }
+      );
+
+      if (error) {
+        setMessage("Unable to send your reset link. Please try again.");
+      } else {
+        setMessage(
+          "If an account exists with this email, a password reset link will be sent. Please check your inbox."
+        );
+      }
+    } catch {
+      setMessage("Something went wrong. Please check your connection and try again.");
+    } finally {
+      setLoading(false);
+    }
   }
-
-    setLoading(false);
-}
 
   return (
     <main>
