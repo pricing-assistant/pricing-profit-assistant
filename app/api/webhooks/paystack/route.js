@@ -22,7 +22,12 @@ export async function POST(request) {
       .update(rawBody)
       .digest("hex");
 
-    const received = Buffer.from(signature, "hex");
+   
+if (!/^[a-f0-9]{128}$/i.test(signature)) {
+  return new Response("Invalid signature", { status: 401 });
+}
+
+      const received = Buffer.from(signature, "hex");
     const expected = Buffer.from(expectedSignature, "hex");
 
     if (
