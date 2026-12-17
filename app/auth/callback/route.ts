@@ -11,7 +11,10 @@ export async function GET(request: Request) {
   const type = searchParams.get("type") as EmailOtpType | null;
   const next = searchParams.get("next") ?? "/payment";
 
-  const safeNext = next.startsWith("/") ? next : "/payment";
+  const safeNext =
+  next.startsWith("/") && !next.startsWith("//") && !next.includes("\\")
+    ? next
+    : "/payment";
 
   const supabase = await createClient();
 
