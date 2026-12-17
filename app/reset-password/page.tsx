@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -27,20 +28,25 @@ export default function ResetPasswordPage() {
 
     setLoading(true);
 
-    const { error } = await supabase.auth.updateUser({
-      password,
-    });
+    try {
+      const { error } = await supabase.auth.updateUser({
+        password,
+      });
 
-    if (error) {
-      setMessage(error.message);
+      if (error) {
+        setMessage("Unable to update your password. Please try again.");
+        return;
+      }
+
+      setSuccess(true);
+      setMessage("Your password has been changed successfully.");
+    } catch {
+      setMessage(
+        "Something went wrong. Please check your connection and try again."
+      );
+    } finally {
       setLoading(false);
-      return;
     }
-
-    setSuccess(true);
-    setMessage("Your password has been changed successfully.");
-
-    setLoading(false);
   }
 
   return (
