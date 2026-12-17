@@ -4,9 +4,9 @@ import { supabaseAdmin } from "../../lib/supabaseAdmin";
 export async function POST(request) {
   try {
     const authorization = request.headers.get("authorization");
-const token = authorization?.startsWith("Bearer ")
-  ? authorization.slice(7)
-  : null;
+    const token = authorization?.startsWith("Bearer ")
+      ? authorization.slice(7)
+      : null;
 
     if (!token) {
       return Response.json(
@@ -15,10 +15,12 @@ const token = authorization?.startsWith("Bearer ")
       );
     }
 
-    const { data: { user }, error: authError } =
-      await supabaseAdmin.auth.getUser(token);
+    const {
+      data: { user },
+      error: authError,
+    } = await supabaseAdmin.auth.getUser(token);
 
-    if (authError || !user) {
+    if (authError || !user || !user.email) {
       return Response.json(
         { error: "Your session is invalid. Please log in again." },
         { status: 401 }
@@ -38,8 +40,8 @@ const token = authorization?.startsWith("Bearer ")
           amount: 250000,
           currency: "NGN",
           metadata: {
-  user_id: user.id,
-},
+            user_id: user.id,
+          },
           callback_url: `${new URL(request.url).origin}/api/paystack/verify`,
         }),
       }
@@ -47,21 +49,27 @@ const token = authorization?.startsWith("Bearer ")
 
     const result = await paystackResponse.json();
 
-   if (!paystackResponse.ok || !result.status) {
-  console.error("PAYSTACK INITIALIZATION FAILED");
+    if (
+      !paystackResponse.ok ||
+      !result.status ||
+      !result.data?.authorization_url ||
+      !result.data?.reference
+    ) {
+      console.error("PAYSTACK INITIALIZATION FAILED");
 
-  return Response.json(
-    { error: result.message || "Could not start payment." },
-    { status: 400 }
-  );
-}
+      return Response.json(
+        { error: result.message || "Could not start payment." },
+        { status: 400 }
+      );
+    }
 
     return Response.json({
       authorization_url: result.data.authorization_url,
       reference: result.data.reference,
     });
-
   } catch (error) {
+    console.error("Payment initialization error:", error);
+
     return Response.json(
       { error: "Something went wrong while starting payment." },
       { status: 500 }
