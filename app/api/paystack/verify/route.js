@@ -5,14 +5,18 @@ import { createClient } from "../../../supabase/server";
 export async function GET(request) {
   try {
     const supabase = await createClient();
-const { data: { user }, error: authError } =
-  await supabase.auth.getUser();
 
-if (authError || !user) {
-  return Response.redirect(
-    new URL("/payment?error=authentication_required", request.url)
-  );
-}
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+
+    if (authError || !user) {
+      return Response.redirect(
+        new URL("/payment?error=authentication_required", request.url)
+      );
+    }
+
     const { searchParams } = new URL(request.url);
     const reference = searchParams.get("reference");
 
@@ -54,11 +58,14 @@ if (authError || !user) {
         new URL("/payment?error=customer_not_identified", request.url)
       );
     }
+
     if (user.id !== userId) {
-  return Response.redirect(
-    new URL("/payment?error=customer_mismatch", request.url)
-  );
-}
+      return Response.redirect(
+        new URL("/payment?error=customer_mismatch", request.url)
+      );
+    }
+
+    const paymentEmail = payment.customer?.email?.toLowerCase();
 
     const { data: customer, error: customerError } =
       await supabaseAdmin
@@ -70,7 +77,8 @@ if (authError || !user) {
     if (
       customerError ||
       !customer ||
-      customer.email?.toLowerCase() !== payment.customer.email?.toLowerCase()
+      !paymentEmail ||
+      customer.email?.toLowerCase() !== paymentEmail
     ) {
       return Response.redirect(
         new URL("/payment?error=customer_not_found", request.url)
@@ -78,22 +86,21 @@ if (authError || !user) {
     }
 
     const { error: activationError } = await supabaseAdmin.rpc(
-  "activate_customer_payment",
-  {
-    p_customer_id: customer.id,
-    p_reference: reference,
-    p_amount: 2500,
-    p_provider: "Paystack",
-    p_currency: "NGN",
-  }
-);
+      "activate_customer_payment",
+      {
+        p_customer_id: customer.id,
+        p_reference: reference,
+        p_amount: 2500,
+        p_provider: "Paystack",
+        p_currency: "NGN",
+      }
+    );
 
-if (activationError) {
-  throw activationError;
-}
+    if (activationError) {
+      throw activationError;
+    }
 
     return Response.redirect(new URL("/", request.url));
-
   } catch (error) {
     console.error("Paystack verification error:", error);
 
