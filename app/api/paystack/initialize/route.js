@@ -4,7 +4,9 @@ import { supabaseAdmin } from "../../lib/supabaseAdmin";
 export async function POST(request) {
   try {
     const authorization = request.headers.get("authorization");
-    const token = authorization?.replace("Bearer ", "");
+const token = authorization?.startsWith("Bearer ")
+  ? authorization.slice(7)
+  : null;
 
     if (!token) {
       return Response.json(
@@ -45,13 +47,14 @@ export async function POST(request) {
 
     const result = await paystackResponse.json();
 
-    if (!paystackResponse.ok || !result.status) {
-        console.error("PAYSTACK ERROR:", result);
-      return Response.json(
-        { error: result.message || "Could not start payment." },
-        { status: 400 }
-      );
-    }
+   if (!paystackResponse.ok || !result.status) {
+  console.error("PAYSTACK INITIALIZATION FAILED");
+
+  return Response.json(
+    { error: result.message || "Could not start payment." },
+    { status: 400 }
+  );
+}
 
     return Response.json({
       authorization_url: result.data.authorization_url,

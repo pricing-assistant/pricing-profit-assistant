@@ -28,6 +28,7 @@ export async function GET(request) {
       !response.ok ||
       !result.status ||
       payment?.status !== "success" ||
+      payment.reference !== reference ||
       Number(payment.amount) !== 250000 ||
       payment.currency !== "NGN"
     ) {
