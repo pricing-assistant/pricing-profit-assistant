@@ -98,6 +98,39 @@ export default function PaymentPage() {
       {message && (
         <p style={{ color: "red", marginTop: "15px" }}>{message}</p>
       )}
+
+      <div
+        style={{
+          marginTop: "35px",
+          paddingTop: "20px",
+          borderTop: "1px solid #ddd",
+        }}
+      >
+        <h3>Need help?</h3>
+
+        <p>
+          Having trouble with payment or accessing your calculator?
+          Chat with our support team on WhatsApp.
+        </p>
+
+        <a
+          href="https://wa.me/2349065296865"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: "inline-block",
+            marginTop: "10px",
+            padding: "12px 20px",
+            background: "#315b36",
+            color: "white",
+            textDecoration: "none",
+            borderRadius: "6px",
+            fontWeight: "bold",
+          }}
+        >
+          Contact Support on WhatsApp
+        </a>
+      </div>
     </main>
   );
 }
