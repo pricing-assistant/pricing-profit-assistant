@@ -114,7 +114,7 @@ export default function PaymentPage() {
         </p>
 
         <a
-          href="https://wa.me/2349065296865"
+          href="https://wa.me/2349065296865?text=Hello%2C%20I%20need%20help%20with%20my%20Pricing%20Profit%20Assistant%20account.%20Please%20assist%20me."
           target="_blank"
           rel="noopener noreferrer"
           style={{
