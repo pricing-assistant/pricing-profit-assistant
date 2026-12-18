@@ -65,7 +65,9 @@ export default function PaymentPage() {
     >
       <h1>Pricing for Profit Assistant</h1>
 
-      <p>Get access to your pricing and profit calculator.</p>
+      <p>Powered by TheChioma.Eni Framework.</p>
+
+<p>Get access to your pricing and profit calculator.</p>
 
       <h2 style={{ fontSize: "36px", margin: "25px 0 5px" }}>
         ₦2,500

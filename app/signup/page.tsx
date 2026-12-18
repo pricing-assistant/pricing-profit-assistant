@@ -69,7 +69,8 @@ export default function SignupPage() {
   return (
     <main style={{ maxWidth: "420px", margin: "60px auto", padding: "20px" }}>
       <h1>Create your account</h1>
-      <p>Register to access the Pricing for Profit Assistant.</p>
+      <p>Powered by TheChioma.Eni Framework.</p>
+<p>Create your account to access the calculator.</p>
 
       <form onSubmit={handleSignup}>
         <input

@@ -62,7 +62,8 @@ export default function LoginPage() {
   return (
     <main style={{ maxWidth: "420px", margin: "60px auto", padding: "20px" }}>
       <h1>Welcome back</h1>
-      <p>Log in to your Pricing for Profit Assistant account.</p>
+      <p>Powered by TheChioma.Eni Framework.</p>
+<p>Log in to access your calculator.</p>
 
       <form onSubmit={handleLogin}>
         <input
