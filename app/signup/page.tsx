@@ -17,6 +17,14 @@ export default function SignupPage() {
     e.preventDefault();
     setMessage("");
 
+    const cleanName = fullName.trim();
+    const cleanEmail = email.trim();
+
+    if (!cleanName || !cleanEmail) {
+      setMessage("Please enter your full name and email address.");
+      return;
+    }
+
     if (password !== confirmPassword) {
       setMessage("Your passwords do not match.");
       return;
@@ -29,27 +37,33 @@ export default function SignupPage() {
 
     setLoading(true);
 
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=/payment`,
-        data: {
-          full_name: fullName,
+    try {
+      const { error } = await supabase.auth.signUp({
+        email: cleanEmail,
+        password,
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=/payment`,
+          data: {
+            full_name: cleanName,
+          },
         },
-      },
-    });
+      });
 
-    setLoading(false);
+      if (error) {
+        setMessage(error.message);
+        return;
+      }
 
-    if (error) {
-      setMessage(error.message);
-      return;
+      setMessage(
+        "Account created! Please check your email for a confirmation link."
+      );
+    } catch {
+      setMessage(
+        "Something went wrong. Please check your internet connection and try again."
+      );
+    } finally {
+      setLoading(false);
     }
-
-    setMessage(
-      "Account created! Please check your email for a confirmation link."
-    );
   }
 
   return (
