@@ -6,6 +6,7 @@ import { supabaseAdmin } from "../../lib/supabaseAdmin";
 export async function POST(request) {
   try {
     console.log("PAYSTACK WEBHOOK RECEIVED");
+
     const rawBody = await request.text();
     const signature = request.headers.get("x-paystack-signature");
     const secret = process.env.PAYSTACK_SECRET_KEY;
@@ -17,17 +18,19 @@ export async function POST(request) {
       );
     }
 
+    if (!/^[a-f0-9]{128}$/i.test(signature)) {
+      return NextResponse.json(
+        { message: "Invalid signature" },
+        { status: 401 }
+      );
+    }
+
     const expectedSignature = crypto
       .createHmac("sha512", secret)
       .update(rawBody)
       .digest("hex");
 
-   
-if (!/^[a-f0-9]{128}$/i.test(signature)) {
-  return new Response("Invalid signature", { status: 401 });
-}
-
-      const received = Buffer.from(signature, "hex");
+    const received = Buffer.from(signature, "hex");
     const expected = Buffer.from(expectedSignature, "hex");
 
     if (
@@ -40,7 +43,16 @@ if (!/^[a-f0-9]{128}$/i.test(signature)) {
       );
     }
 
-    const event = JSON.parse(rawBody);
+    let event;
+
+    try {
+      event = JSON.parse(rawBody);
+    } catch {
+      return NextResponse.json(
+        { message: "Invalid JSON payload" },
+        { status: 400 }
+      );
+    }
 
     if (event.event !== "charge.success") {
       return NextResponse.json({ received: true });
