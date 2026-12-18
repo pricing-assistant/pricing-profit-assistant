@@ -342,9 +342,7 @@ const addProductDirectCost = (productIndex: number) => {
           cost, your profit, and what your numbers look like.
         </p>
 
-        <div className="context-pill">
-          Your numbers stay in this browser. No account needed.
-        </div>
+       
       </section>
 
 <section className="welcome-guide">
