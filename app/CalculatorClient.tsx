@@ -347,6 +347,23 @@ const addProductDirectCost = (productIndex: number) => {
         </div>
       </section>
 
+<section className="welcome-guide">
+  <div>
+    <p className="welcome-label">WELCOME TO YOUR PRICING TOOL</p>
+    <h2>Let's put your business numbers to work.</h2>
+    <p>
+      Understand your costs, price your products or services properly,
+      and see what it takes to make your desired profit.
+    </p>
+  </div>
+
+  <div className="welcome-steps">
+    <span><strong>1.</strong> Enter your product or service details.</span>
+    <span><strong>2.</strong> Add your direct costs and monthly business expenses.</span>
+    <span><strong>3.</strong> Review your pricing and profit results.</span>
+    <span><strong>4.</strong> Set your financial target.</span>
+  </div>
+</section>
       <section className="card">
         <h2>Let&apos;s price it properly.</h2>
 
