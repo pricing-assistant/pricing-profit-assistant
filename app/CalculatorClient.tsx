@@ -345,23 +345,42 @@ const addProductDirectCost = (productIndex: number) => {
        
       </section>
 
-<section className="welcome-guide">
-  <div>
-    <p className="welcome-label">WELCOME TO YOUR PRICING TOOL</p>
+
+<details className="onboarding-dropdown">
+  <summary className="onboarding-summary">
+    <span>
+      <strong>NEW HERE? START HERE</strong>
+      <small>Learn how to use your Pricing for Profit Assistant.</small>
+    </span>
+    <span className="onboarding-arrow">⌄</span>
+  </summary>
+
+  <div className="onboarding-content">
     <h2>Let's put your business numbers to work.</h2>
     <p>
-      Understand your costs, price your products or services properly,
-      and see what it takes to make your desired profit.
+      I'll walk you through the calculator, explain what to enter,
+      and show you how to understand your numbers.
     </p>
-  </div>
 
-  <div className="welcome-steps">
-    <span><strong>1.</strong> Enter your product or service details.</span>
-    <span><strong>2.</strong> Add your direct costs and monthly business expenses.</span>
-    <span><strong>3.</strong> Review your pricing and profit results.</span>
-    <span><strong>4.</strong> Set your financial target.</span>
+    <div className="welcome-steps">
+      <span><strong>1.</strong> Enter your product or service details.</span>
+      <span><strong>2.</strong> Add your direct costs and monthly business expenses.</span>
+      <span><strong>3.</strong> Review your pricing and profit results.</span>
+      <span><strong>4.</strong> Set your financial target.</span>
+    </div>
+
+    <h3>Watch the tutorial</h3>
+    <div className="tutorial-video-frame">
+      <iframe
+        src="https://drive.google.com/file/d/1BI9yAjq2eNUAj3L0RdFn9uVVF0nVB4Y_/preview"
+        title="How to use Pricing for Profit Assistant"
+        allow="autoplay"
+        allowFullScreen
+      />
+    </div>
   </div>
-</section>
+</details>
+
       <section className="card">
         <h2>Let&apos;s price it properly.</h2>
 

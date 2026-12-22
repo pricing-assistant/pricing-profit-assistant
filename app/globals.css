@@ -62,3 +62,131 @@
     font-size: 20px;
   }
 }
+.tutorial-video {
+  margin: 0 0 24px;
+  padding: 22px 24px;
+  background: #fffdf8;
+  border: 1px solid #ddd7c8;
+  border-left: 5px solid #2e7548;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(25, 65, 43, .05);
+}
+
+.tutorial-video-intro h2 {
+  font-size: 23px;
+  color: #174b2d;
+  margin: 0 0 8px;
+}
+
+.tutorial-video-intro p {
+  color: #53645a;
+  line-height: 1.6;
+}
+
+.tutorial-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+}
+
+.tutorial-video-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 650px) {
+  .tutorial-video {
+    padding: 18px;
+  }
+
+  .tutorial-video-intro h2 {
+    font-size: 20px;
+  }
+}
+.onboarding-dropdown {
+  margin: 0 0 22px;
+  background: #fffdf8;
+  border: 1px solid #ddd7c8;
+  border-left: 5px solid #2e7548;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(25, 65, 43, .05);
+  overflow: hidden;
+}
+
+.onboarding-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.onboarding-summary::-webkit-details-marker {
+  display: none;
+}
+
+.onboarding-summary strong {
+  display: block;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: #2e7548;
+  margin-bottom: 5px;
+}
+
+.onboarding-summary small {
+  display: block;
+  font-size: 13px;
+  color: #53645a;
+}
+
+.onboarding-arrow {
+  font-size: 22px;
+  color: #2e7548;
+  transition: transform .2s ease;
+}
+
+.onboarding-dropdown[open] .onboarding-arrow {
+  transform: rotate(180deg);
+}
+
+.onboarding-content {
+  padding: 0 20px 20px;
+}
+
+.onboarding-content h2 {
+  font-size: 21px;
+  color: #174b2d;
+  margin: 8px 0;
+}
+
+.onboarding-content p {
+  color: #53645a;
+  line-height: 1.6;
+}
+
+.onboarding-content h3 {
+  color: #174b2d;
+  margin: 22px 0 10px;
+  font-size: 17px;
+}
+
+@media (max-width: 650px) {
+  .onboarding-summary {
+    padding: 14px 16px;
+  }
+
+  .onboarding-content {
+    padding: 0 16px 16px;
+  }
+
+  .onboarding-content h2 {
+    font-size: 19px;
+  }
+}
