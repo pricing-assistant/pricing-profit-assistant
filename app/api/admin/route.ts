@@ -19,21 +19,9 @@ export async function GET() {
       );
     }
 
-   const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-const userEmail = user.email?.trim().toLowerCase();
-console.log("ADMIN ACCESS CHECK:", {
-  adminEmailConfigured: Boolean(adminEmail),
-  userEmailPresent: Boolean(userEmail),
-  emailMatches: Boolean(
-    adminEmail && userEmail && adminEmail === userEmail
-  ),
-});
+   const adminUserId = process.env.ADMIN_USER_ID?.trim();
 
-if (
-  !adminEmail ||
-  !userEmail ||
-  userEmail !== adminEmail
-) {
+if (!adminUserId || user.id !== adminUserId) {
   return Response.json(
     { error: "Access denied" },
     { status: 403 }
