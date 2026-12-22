@@ -19,17 +19,26 @@ export async function GET() {
       );
     }
 
-    const adminEmail = process.env.ADMIN_EMAIL?.toLowerCase();
+   const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+const userEmail = user.email?.trim().toLowerCase();
+console.log("ADMIN ACCESS CHECK:", {
+  adminEmailConfigured: Boolean(adminEmail),
+  userEmailPresent: Boolean(userEmail),
+  emailMatches: Boolean(
+    adminEmail && userEmail && adminEmail === userEmail
+  ),
+});
 
-    if (
-      !adminEmail ||
-      user.email?.toLowerCase() !== adminEmail
-    ) {
-      return Response.json(
-        { error: "Access denied" },
-        { status: 403 }
-      );
-    }
+if (
+  !adminEmail ||
+  !userEmail ||
+  userEmail !== adminEmail
+) {
+  return Response.json(
+    { error: "Access denied" },
+    { status: 403 }
+  );
+}
 
     const now = new Date().toISOString();
 
